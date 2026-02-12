@@ -1,0 +1,59 @@
+services:
+  api:
+    build: .
+    container_name: sku_api
+    env_file: .env.example
+    command: bash -lc "uvicorn app.api.main:app --host ${API_HOST:-0.0.0.0} --port ${API_PORT:-8888}"
+    environment:
+      - PYTHONPATH=/app
+    ports:
+      - "8888:8888"
+    depends_on: [redis, postgres, minio]
+    volumes:
+      - ./:/app
+      - ./models:/models
+      - ./jobs:/jobs
+
+  worker:
+    build: .
+    container_name: sku_worker
+    env_file: .env.example
+    command: bash -lc "celery -A app.worker.celery_app worker --loglevel=INFO --concurrency=2"
+    depends_on: [redis, postgres, minio]
+    environment:
+      - PYTHONPATH=/app
+    volumes:
+      - ./:/app
+      - ./models:/models
+      - ./jobs:/jobs
+
+  redis:
+    image: redis:7-alpine
+    container_name: sku_redis
+    ports: ["6399:6399"]
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: sku_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: sku
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  minio:
+    image: minio/minio:latest
+    container_name: sku_minio
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data --console-address ":9001"
+    ports: ["9000:9000", "9001:9001"]
+    volumes:
+      - miniodata:/data
+
+volumes:
+  pgdata:
+  miniodata:

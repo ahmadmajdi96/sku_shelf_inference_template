@@ -1,0 +1,26 @@
+[project]
+name = "sku-infer-template"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.27",
+  "pydantic>=2.6",
+  "python-multipart>=0.0.9",
+  "minio>=7.2.5",
+  "redis>=5.0.1",
+  "celery>=5.3.6",
+  "sqlalchemy>=2.0.25",
+  "psycopg2-binary>=2.9.9",
+  "alembic>=1.13",
+  "opencv-python>=4.8",
+  "numpy>=1.26",
+  "Pillow>=10.1",
+  "requests>=2.31",
+  "python-dotenv>=1.0.1",
+  "torch>=2.1",
+  "torchvision>=0.16",
+  "timm>=0.9.12",
+  "pytorch-lightning>=2.2",
+  "ultralytics>=8.1",
+]

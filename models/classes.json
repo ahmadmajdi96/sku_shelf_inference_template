@@ -1,0 +1,40 @@
+{
+  "classes": [
+    "Jordina-popflix-cheddar-cheese",
+    "Jordina_ChiPitza",
+    "Jordina_Chip_Ups",
+    "Jordina_Flamin",
+    "Jordina_Nach_Cheese",
+    "Jordina_PizzaRoma",
+    "Jordina_PopFlix_Popcorn",
+    "Jordina_balls",
+    "Jordina_super_mix",
+    "jordina-crostine-white-cheese-herbs",
+    "jordina-crostini-olive",
+    "jordina-crostini-tomato",
+    "jordina-gridos",
+    "jordina-hoops",
+    "jordina-popcorn-caramel",
+    "jordina-rancho",
+    "orange"
+  ],
+  "class_to_idx": {
+    "Jordina-popflix-cheddar-cheese": 0,
+    "Jordina_ChiPitza": 1,
+    "Jordina_Chip_Ups": 2,
+    "Jordina_Flamin": 3,
+    "Jordina_Nach_Cheese": 4,
+    "Jordina_PizzaRoma": 5,
+    "Jordina_PopFlix_Popcorn": 6,
+    "Jordina_balls": 7,
+    "Jordina_super_mix": 8,
+    "jordina-crostine-white-cheese-herbs": 9,
+    "jordina-crostini-olive": 10,
+    "jordina-crostini-tomato": 11,
+    "jordina-gridos": 12,
+    "jordina-hoops": 13,
+    "jordina-popcorn-caramel": 14,
+    "jordina-rancho": 15,
+    "orange": 16
+  }
+}
